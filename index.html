@@ -16,7 +16,7 @@
     --charcoal: #29251F;
     --sage: #B8C9A0;
     --rose: #E7A5AC;
-    --pink: #D98BAE;
+    --lemon: #F1D990;
 }
 
 * {
@@ -41,10 +41,12 @@ body {
     padding: 12px 20px 80px;
 }
 
+/* Website title */
+
 h1 {
     font-size: 32px;
     margin-top: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 28px;
 }
 
 /* General buttons */
@@ -102,23 +104,30 @@ button:disabled {
 }
 
 .language-button.selected {
-    background: #F0E8D8;
+    background: var(--eggshell);
     border-width: 3px;
 }
 
-/* Pink selection dot */
+/* Lemon-yellow selection dot */
 
 .language-button.selected::after {
     content: "";
     position: absolute;
+
     top: -6px;
     left: -6px;
+
     width: 13px;
     height: 13px;
-    background-color: var(--pink);
-    border: 2px solid #5C4050;
+
+    background-color: var(--lemon);
+
+    border: 2px solid #66532E;
     border-radius: 50%;
-    box-shadow: 0 0 5px rgba(217, 139, 174, 0.8);
+
+    box-shadow:
+        0 0 5px rgba(241, 217, 144, 0.8);
+
     pointer-events: none;
 }
 
@@ -159,13 +168,17 @@ button:disabled {
     width: 100%;
     min-height: 220px;
     padding: 18px;
+
     background: #E8DDC8;
     color: var(--charcoal);
+
     border: 2px solid var(--charcoal);
     border-radius: 14px;
+
     font-family: Georgia, serif;
     font-size: 36px;
     line-height: 1.35;
+
     resize: vertical;
 }
 
@@ -178,6 +191,8 @@ button:disabled {
     outline: 3px solid var(--ivory);
     outline-offset: 3px;
 }
+
+/* Reading status */
 
 .status-message {
     min-height: 28px;
@@ -197,8 +212,6 @@ button:disabled {
     max-width: 500px;
     margin: auto;
 }
-
-/* Lighter earthy beige */
 
 .greetings-menu button {
     background: #CFC1A7;
@@ -298,10 +311,13 @@ button:disabled {
     position: fixed;
     inset: 0;
     background: #17140F;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     z-index: 1000;
+
     animation: fadeAway 1s ease forwards;
     animation-delay: 4.5s;
 }
@@ -310,6 +326,7 @@ button:disabled {
     font-size: 36px;
     color: var(--ivory);
     opacity: 0;
+
     animation: welcomeGlow 4s ease forwards;
 }
 
@@ -597,8 +614,6 @@ const phrases = [
         color: "blue"
     },
 
-    /* Second Hola changed to Buenos días */
-
     {
         en: "Hi",
         es: "Buenos días",
@@ -669,6 +684,32 @@ const phrases = [
         en: "I'm sorry",
         es: "Lo siento",
         color: "lavender"
+    },
+
+    /* New responses */
+
+    {
+        en: "I dunno?",
+        es: "No sé",
+        color: "blue"
+    },
+
+    {
+        en: "Thinking",
+        es: "Pensando",
+        color: "yellow"
+    },
+
+    {
+        en: "I like it",
+        es: "Me gusta",
+        color: "green"
+    },
+
+    {
+        en: "Don't like it",
+        es: "No me gusta",
+        color: "rose"
     },
 
     {
@@ -755,7 +796,7 @@ const phrases = [
         color: "lavender"
     },
 
-    /* Numbers section */
+    /* Numbers */
 
     {
         category: true,
@@ -1145,8 +1186,6 @@ function showGreetings(language) {
 
         button.textContent = text;
         button.lang = language;
-
-        /* Numbers have separate spoken words */
 
         const spokenText = language === "en"
             ? (phrase.spokenEn || text)

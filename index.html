@@ -192,3 +192,49 @@
                 class="message-label"
                 for="messageBox">
                 Enter your message
+            </label>
+
+            <textarea
+                id="messageBox"
+                class="message-box"
+                lang="en"
+                placeholder="Type your message here..."></textarea>
+
+        </div>
+
+    </main>
+
+    <script>
+        function setLanguage(language) {
+            const englishButton = document.getElementById("englishButton");
+            const spanishButton = document.getElementById("spanishButton");
+
+            const messageLabel = document.getElementById("messageLabel");
+            const messageBox = document.getElementById("messageBox");
+
+            if (language === "en") {
+                englishButton.classList.add("selected");
+                spanishButton.classList.remove("selected");
+
+                document.documentElement.lang = "en";
+
+                messageLabel.textContent = "Enter your message";
+                messageBox.placeholder = "Type your message here...";
+                messageBox.lang = "en";
+
+            } else {
+                spanishButton.classList.add("selected");
+                englishButton.classList.remove("selected");
+
+                document.documentElement.lang = "es";
+
+                messageLabel.textContent = "Escribe tu mensaje";
+                messageBox.placeholder = "Escribe tu mensaje aquí...";
+                messageBox.lang = "es";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

@@ -35,8 +35,6 @@ body {
     text-align: center;
 }
 
-/* Main website */
-
 .main-content {
     max-width: 650px;
     margin: auto;
@@ -91,11 +89,15 @@ button:disabled {
     display: flex;
     justify-content: center;
     gap: 20px;
-    margin: 12px 0 85px;
+
+    /* More space above Clear and Speak */
+    margin: 12px 0 105px;
 }
 
 .language-button {
     position: relative;
+    overflow: visible;
+
     background: var(--eggshell);
     padding: 12px 18px;
     min-height: 48px;
@@ -107,22 +109,27 @@ button:disabled {
     border-width: 3px;
 }
 
-/* Pink dot on selected language */
+/* More visible pink selection indicator */
 
-.language-button.selected::before {
+.language-button.selected::after {
     content: "";
     position: absolute;
 
-    top: 5px;
-    left: 5px;
+    top: -6px;
+    left: -6px;
 
-    width: 9px;
-    height: 9px;
+    width: 13px;
+    height: 13px;
 
-    background: var(--pink);
+    background-color: var(--pink);
+
+    border: 2px solid #5C4050;
     border-radius: 50%;
 
-    box-shadow: 0 0 4px rgba(217, 139, 174, 0.5);
+    box-shadow:
+        0 0 5px rgba(217, 139, 174, 0.8);
+
+    pointer-events: none;
 }
 
 /* Clear and Speak */
@@ -186,8 +193,6 @@ button:disabled {
     outline-offset: 3px;
 }
 
-/* Status */
-
 .status-message {
     min-height: 28px;
     font-size: 17px;
@@ -207,10 +212,10 @@ button:disabled {
     margin: auto;
 }
 
-/* Slightly darker eggshell */
+/* Darker warm eggshell */
 
 .greetings-menu button {
-    background: #DED3BE;
+    background: #CFC1A7;
     min-height: 70px;
     padding: 12px;
     font-size: 18px;
@@ -291,41 +296,15 @@ button:disabled {
 
 /* Earthy pastel colors */
 
-.green {
-    background: #B8D4A3;
-}
-
-.rose {
-    background: #E7A5AC;
-}
-
-.purple {
-    background: #C9B2D9;
-}
-
-.yellow {
-    background: #F1D990;
-}
-
-.blue {
-    background: #AFC9DC;
-}
-
-.light-blue {
-    background: #C2DCE7;
-}
-
-.orange {
-    background: #EBC19B;
-}
-
-.lavender {
-    background: #D8C8DF;
-}
-
-.eggshell {
-    background: #F0E8D8;
-}
+.green { background: #B8D4A3; }
+.rose { background: #E7A5AC; }
+.purple { background: #C9B2D9; }
+.yellow { background: #F1D990; }
+.blue { background: #AFC9DC; }
+.light-blue { background: #C2DCE7; }
+.orange { background: #EBC19B; }
+.lavender { background: #D8C8DF; }
+.eggshell { background: #F0E8D8; }
 
 /* Welcome animation */
 
@@ -352,36 +331,14 @@ button:disabled {
     animation: welcomeGlow 4s ease forwards;
 }
 
-/* Slow welcome flicker */
-
 @keyframes welcomeGlow {
-    0% {
-        opacity: 0;
-    }
-
-    25% {
-        opacity: 0.45;
-    }
-
-    45% {
-        opacity: 0.95;
-    }
-
-    58% {
-        opacity: 0.72;
-    }
-
-    72% {
-        opacity: 1;
-    }
-
-    85% {
-        opacity: 0.88;
-    }
-
-    100% {
-        opacity: 1;
-    }
+    0% { opacity: 0; }
+    25% { opacity: 0.45; }
+    45% { opacity: 0.95; }
+    58% { opacity: 0.72; }
+    72% { opacity: 1; }
+    85% { opacity: 0.88; }
+    100% { opacity: 1; }
 }
 
 @keyframes fadeAway {
@@ -790,8 +747,6 @@ const phrases = [
         color: "rose"
     },
 
-    /* Annoyed moved to Anxious's position */
-
     {
         en: "Annoyed",
         es: "Fastidiado",
@@ -809,8 +764,6 @@ const phrases = [
         es: "Confundido",
         color: "purple"
     },
-
-    /* Anxious moved to Annoyed's position */
 
     {
         en: "Anxious",

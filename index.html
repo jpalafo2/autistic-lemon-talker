@@ -16,6 +16,7 @@
     --charcoal: #29251F;
     --sage: #B8C9A0;
     --rose: #E7A5AC;
+    --pink: #D98BAE;
 }
 
 * {
@@ -84,26 +85,44 @@ button:disabled {
     box-shadow: 0 1px 0 #40372A;
 }
 
-/* Language buttons */
+/* Language selection */
 
 .language-buttons {
     display: flex;
     justify-content: center;
     gap: 20px;
-
-    /* Increased spacing below language buttons */
-    margin: 12px 0 70px;
+    margin: 12px 0 85px;
 }
 
 .language-button {
+    position: relative;
     background: var(--eggshell);
-    padding: 15px 22px;
-    font-size: 18px;
+    padding: 12px 18px;
+    min-height: 48px;
+    font-size: 17px;
 }
 
 .language-button.selected {
     background: #CFC3AA;
     border-width: 3px;
+}
+
+/* Pink dot on selected language */
+
+.language-button.selected::before {
+    content: "";
+    position: absolute;
+
+    top: 5px;
+    left: 5px;
+
+    width: 9px;
+    height: 9px;
+
+    background: var(--pink);
+    border-radius: 50%;
+
+    box-shadow: 0 0 4px rgba(217, 139, 174, 0.5);
 }
 
 /* Clear and Speak */
@@ -174,7 +193,7 @@ button:disabled {
     font-size: 17px;
 }
 
-/* Greetings selection moved farther down */
+/* Greetings selection */
 
 .greetings-selection {
     margin-top: 145px;
@@ -188,8 +207,10 @@ button:disabled {
     margin: auto;
 }
 
+/* Slightly darker eggshell */
+
 .greetings-menu button {
-    background: var(--eggshell);
+    background: #DED3BE;
     min-height: 70px;
     padding: 12px;
     font-size: 18px;
@@ -331,7 +352,7 @@ button:disabled {
     animation: welcomeGlow 4s ease forwards;
 }
 
-/* Slower, softer flicker */
+/* Slow welcome flicker */
 
 @keyframes welcomeGlow {
     0% {
@@ -374,7 +395,7 @@ button:disabled {
     }
 }
 
-/* Small phone screens */
+/* Small phones */
 
 @media (max-width: 360px) {
     .language-buttons {
@@ -382,7 +403,8 @@ button:disabled {
     }
 
     .language-button {
-        padding: 12px 15px;
+        padding: 11px 15px;
+        font-size: 16px;
     }
 
     .phrase-grid {
@@ -678,8 +700,6 @@ const phrases = [
         color: "green"
     },
 
-    /* What moved into Maybe's old position */
-
     {
         en: "What?",
         es: "¿Qué?",
@@ -697,8 +717,6 @@ const phrases = [
         es: "Repítelo",
         color: "orange"
     },
-
-    /* Maybe moved into What's old position */
 
     {
         en: "Maybe",
@@ -754,8 +772,6 @@ const phrases = [
         es: "Emociones"
     },
 
-    /* Sad moved before I'm happy */
-
     {
         en: "Sad",
         es: "Triste",
@@ -774,10 +790,12 @@ const phrases = [
         color: "rose"
     },
 
+    /* Annoyed moved to Anxious's position */
+
     {
-        en: "Anxious",
-        es: "Ansioso",
-        color: "lavender"
+        en: "Annoyed",
+        es: "Fastidiado",
+        color: "yellow"
     },
 
     {
@@ -792,10 +810,12 @@ const phrases = [
         color: "purple"
     },
 
+    /* Anxious moved to Annoyed's position */
+
     {
-        en: "Annoyed",
-        es: "Fastidiado",
-        color: "yellow"
+        en: "Anxious",
+        es: "Ansioso",
+        color: "lavender"
     }
 
 ];

@@ -15,6 +15,7 @@
     --eggshell: #F0E8D8;
     --charcoal: #29251F;
     --sage: #B8C9A0;
+    --rose: #E7A5AC;
 }
 
 * {
@@ -44,7 +45,7 @@ h1 {
     margin-bottom: 30px;
 }
 
-/* General buttons */
+/* General button styling */
 
 button {
     font-family: Georgia, serif;
@@ -54,7 +55,7 @@ button {
 }
 
 button:focus-visible {
-    outline: 3px solid white;
+    outline: 3px solid var(--ivory);
     outline-offset: 4px;
 }
 
@@ -69,19 +70,18 @@ button:disabled {
     box-shadow: 0 5px 0 #40372A;
 
     transition:
-        background-color 0.1s,
         transform 0.1s,
-        box-shadow 0.1s,
-        filter 0.1s;
+        filter 0.1s,
+        box-shadow 0.1s;
 }
 
 .press-button:active:not(:disabled) {
     transform: translateY(4px);
-    filter: brightness(0.82);
+    filter: brightness(0.78);
     box-shadow: 0 1px 0 #40372A;
 }
 
-/* Language buttons */
+/* Language selection */
 
 .language-buttons {
     display: flex;
@@ -101,7 +101,7 @@ button:disabled {
     border-width: 3px;
 }
 
-/* Message area */
+/* Message box */
 
 .message-area {
     max-width: 500px;
@@ -143,7 +143,7 @@ button:disabled {
     outline-offset: 3px;
 }
 
-/* Speak and Clear */
+/* Main action buttons */
 
 .action-buttons {
     display: flex;
@@ -160,29 +160,25 @@ button:disabled {
     font-weight: bold;
 }
 
+/* Updated Clear color */
+
 .clear-button {
-    background: var(--eggshell);
+    background: var(--rose);
 }
 
 .speak-button {
     background: var(--sage);
 }
 
-/* Greetings selection */
+/* Greetings language buttons */
 
 .greetings-selection {
     margin-top: 65px;
 }
 
-.greetings-selection h2 {
-    font-size: 24px;
-    font-weight: normal;
-    margin-bottom: 25px;
-}
-
 .greetings-menu {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
     max-width: 500px;
     margin: auto;
@@ -190,9 +186,10 @@ button:disabled {
 
 .greetings-menu button {
     background: var(--eggshell);
-    min-height: 65px;
-    padding: 15px;
-    font-size: 20px;
+    min-height: 70px;
+    padding: 12px;
+    font-size: 18px;
+    line-height: 1.3;
 }
 
 /* Greeting phrases */
@@ -222,21 +219,17 @@ button:disabled {
     min-width: 0;
     min-height: 78px;
     padding: 16px 12px;
-
     font-size: 20px;
     line-height: 1.35;
-
     overflow-wrap: break-word;
 }
 
-/* Special introduction */
+/* Introduction button */
 
 .introduction-button {
     grid-column: 1 / -1;
-
     background: var(--eggshell);
     min-height: 110px;
-
     font-size: 22px;
 
     box-shadow:
@@ -251,7 +244,28 @@ button:disabled {
         0 0 10px #D98BAE;
 }
 
-/* Earthy pastel colors */
+/* Centered Thank You button */
+
+.thank-you-button {
+    grid-column: 1 / -1;
+    justify-self: center;
+
+    width: calc((100% - 22px) / 2);
+    min-height: 78px;
+}
+
+/* Phrase category headings */
+
+.category-heading {
+    grid-column: 1 / -1;
+    color: var(--ivory);
+    font-size: 22px;
+    font-weight: normal;
+    margin: 24px 0 0;
+    text-align: left;
+}
+
+/* Earthy pastel palette */
 
 .green {
     background: #B8D4A3;
@@ -289,7 +303,7 @@ button:disabled {
     background: #F0E8D8;
 }
 
-/* Status message */
+/* Status */
 
 .status-message {
     min-height: 28px;
@@ -322,13 +336,48 @@ button:disabled {
     animation: welcomeGlow 3s ease forwards;
 }
 
+/* More noticeable but gentle flicker */
+
 @keyframes welcomeGlow {
-    0% { opacity: 0; }
-    35% { opacity: 0.85; }
-    45% { opacity: 0.75; }
-    55% { opacity: 1; }
-    70% { opacity: 0.92; }
-    100% { opacity: 1; }
+    0% {
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.35;
+    }
+
+    35% {
+        opacity: 0.9;
+    }
+
+    42% {
+        opacity: 0.45;
+    }
+
+    48% {
+        opacity: 1;
+    }
+
+    55% {
+        opacity: 0.55;
+    }
+
+    62% {
+        opacity: 1;
+    }
+
+    72% {
+        opacity: 0.65;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+    }
 }
 
 @keyframes fadeAway {
@@ -353,10 +402,6 @@ button:disabled {
         padding: 12px 15px;
     }
 
-    .action-buttons {
-        gap: 24px;
-    }
-
     .phrase-grid {
         gap: 15px;
     }
@@ -364,9 +409,21 @@ button:disabled {
     .phrase-button {
         font-size: 18px;
     }
+
+    .thank-you-button {
+        width: calc((100% - 15px) / 2);
+    }
+
+    .greetings-menu {
+        gap: 12px;
+    }
+
+    .greetings-menu button {
+        font-size: 16px;
+    }
 }
 
-/* Reduced motion */
+/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -393,6 +450,8 @@ button:disabled {
 
 <body>
 
+<!-- Welcome screen -->
+
 <div class="welcome-screen" aria-hidden="true">
     <div class="welcome-text">
         Welcome Friend
@@ -403,7 +462,7 @@ button:disabled {
 
     <h1>Autistic Lemon Talker</h1>
 
-    <!-- Main language selection -->
+    <!-- Language selection -->
 
     <div class="language-buttons">
 
@@ -425,7 +484,7 @@ button:disabled {
 
     </div>
 
-    <!-- Message box -->
+    <!-- Message entry -->
 
     <div class="message-area">
 
@@ -444,7 +503,7 @@ button:disabled {
 
     </div>
 
-    <!-- Main action buttons -->
+    <!-- Clear left, Speak right -->
 
     <div class="action-buttons">
 
@@ -470,13 +529,9 @@ button:disabled {
         role="status"
         aria-live="polite"></p>
 
-    <!-- Greetings language selection -->
+    <!-- Side-by-side greetings selection -->
 
     <section class="greetings-selection">
-
-        <h2 id="greetingsPrompt">
-            Choose a greetings language
-        </h2>
 
         <div class="greetings-menu">
 
@@ -498,7 +553,7 @@ button:disabled {
 
     </section>
 
-    <!-- Generated greeting buttons -->
+    <!-- Greeting buttons -->
 
     <section
         id="greetingsSection"
@@ -521,7 +576,7 @@ button:disabled {
 
 <script>
 
-/* Main elements */
+/* Elements */
 
 const englishButton =
     document.getElementById("englishButton");
@@ -550,9 +605,6 @@ const englishGreetings =
 const spanishGreetings =
     document.getElementById("spanishGreetings");
 
-const greetingsPrompt =
-    document.getElementById("greetingsPrompt");
-
 const greetingsSection =
     document.getElementById("greetingsSection");
 
@@ -572,108 +624,213 @@ const speechSupported =
     "speechSynthesis" in window &&
     "SpeechSynthesisUtterance" in window;
 
-/* English and Spanish phrases */
+/* Organized bilingual phrases */
 
 const phrases = [
+
+    /* Introduction */
+
     {
         en: "Hi, nice to meet you. I'm autistic.",
         es: "Hola, mucho gusto. Soy autista.",
         color: "eggshell",
         introduction: true
     },
-    {
-        en: "Yes",
-        es: "Sí",
-        color: "green"
-    },
-    {
-        en: "No",
-        es: "No",
-        color: "rose"
-    },
+
+    /* Thank you directly below introduction */
+
     {
         en: "Thank you",
         es: "Gracias",
-        color: "yellow"
+        color: "yellow",
+        thankYou: true
     },
+
+    /* Greetings */
+
     {
-        en: "Good",
-        es: "Bien",
-        color: "green"
+        category: true,
+        en: "Greetings",
+        es: "Saludos"
     },
-    {
-        en: "Bad",
-        es: "Mal",
-        color: "purple"
-    },
+
     {
         en: "Hello",
         es: "Hola",
         color: "yellow"
     },
+
     {
         en: "Bye",
         es: "Adiós",
         color: "blue"
     },
-    {
-        en: "I'm sorry",
-        es: "Lo siento",
-        color: "light-blue"
-    },
-    {
-        en: "I'm hungry",
-        es: "Tengo hambre",
-        color: "orange"
-    },
-    {
-        en: "I'm thirsty",
-        es: "Tengo sed",
-        color: "light-blue"
-    },
-    {
-        en: "I'm tired",
-        es: "Cansado",
-        color: "lavender"
-    },
-    {
-        en: "Annoyed",
-        es: "Fastidiado",
-        color: "yellow"
-    },
-    {
-        en: "I'm happy",
-        es: "Estoy feliz",
-        color: "green"
-    },
-    {
-        en: "I'm sick",
-        es: "Estoy enfermo",
-        color: "lavender"
-    },
-    {
-        en: "I'm not feeling good",
-        es: "No me siento bien",
-        color: "light-blue"
-    },
+
     {
         en: "Hi",
         es: "Hola",
         color: "yellow"
     },
+
+    {
+        en: "Hi, how are you?",
+        es: "Hola, ¿cómo estás?",
+        color: "green"
+    },
+
+    /* Responses */
+
+    {
+        category: true,
+        en: "Responses",
+        es: "Respuestas"
+    },
+
+    {
+        en: "Yes",
+        es: "Sí",
+        color: "green"
+    },
+
+    {
+        en: "No",
+        es: "No",
+        color: "rose"
+    },
+
+    {
+        en: "Good",
+        es: "Bien",
+        color: "green"
+    },
+
+    {
+        en: "Bad",
+        es: "Mal",
+        color: "purple"
+    },
+
     {
         en: "Maybe",
         es: "Tal vez",
         color: "purple"
     },
+
     {
         en: "I prefer not to",
         es: "Prefiero no hacerlo",
         color: "eggshell"
+    },
+
+    {
+        en: "Repeat that",
+        es: "Repítelo",
+        color: "orange"
+    },
+
+    {
+        en: "What?",
+        es: "¿Qué?",
+        color: "light-blue"
+    },
+
+    {
+        en: "I'm sorry",
+        es: "Lo siento",
+        color: "lavender"
+    },
+
+    /* Needs */
+
+    {
+        category: true,
+        en: "Needs",
+        es: "Necesidades"
+    },
+
+    {
+        en: "I'm hungry",
+        es: "Tengo hambre",
+        color: "orange"
+    },
+
+    {
+        en: "I'm thirsty",
+        es: "Tengo sed",
+        color: "light-blue"
+    },
+
+    {
+        en: "I'm tired",
+        es: "Estoy cansado",
+        color: "lavender"
+    },
+
+    {
+        en: "I'm sick",
+        es: "Estoy enfermo",
+        color: "rose"
+    },
+
+    {
+        en: "I'm not feeling good",
+        es: "No me siento bien",
+        color: "light-blue"
+    },
+
+    /* Emotions */
+
+    {
+        category: true,
+        en: "Feelings",
+        es: "Emociones"
+    },
+
+    {
+        en: "I'm happy",
+        es: "Estoy feliz",
+        color: "green"
+    },
+
+    {
+        en: "Sad",
+        es: "Triste",
+        color: "blue"
+    },
+
+    {
+        en: "Angry",
+        es: "Enojado",
+        color: "rose"
+    },
+
+    {
+        en: "Anxious",
+        es: "Ansioso",
+        color: "lavender"
+    },
+
+    {
+        en: "Excited",
+        es: "Emocionado",
+        color: "yellow"
+    },
+
+    {
+        en: "Confused",
+        es: "Confundido",
+        color: "purple"
+    },
+
+    {
+        en: "Annoyed",
+        es: "Fastidiado",
+        color: "yellow"
     }
+
 ];
 
-/* Mechanical keyboard click */
+/* Mechanical click sound */
 
 function playClick() {
     try {
@@ -704,20 +861,31 @@ function playClick() {
         const data = buffer.getChannelData(0);
 
         for (let i = 0; i < data.length; i++) {
-            const decay = Math.exp(-i / (data.length * 0.15));
-            data[i] = (Math.random() * 2 - 1) * decay;
+            const decay = Math.exp(
+                -i / (data.length * 0.15)
+            );
+
+            data[i] =
+                (Math.random() * 2 - 1) * decay;
         }
 
-        const source = audioContext.createBufferSource();
+        const source =
+            audioContext.createBufferSource();
+
         source.buffer = buffer;
 
-        const filter = audioContext.createBiquadFilter();
+        const filter =
+            audioContext.createBiquadFilter();
+
         filter.type = "bandpass";
         filter.frequency.value = 1800;
         filter.Q.value = 0.8;
 
-        const gain = audioContext.createGain();
+        const gain =
+            audioContext.createGain();
+
         gain.gain.setValueAtTime(0.9, now);
+
         gain.gain.exponentialRampToValueAtTime(
             0.001,
             now + 0.045
@@ -730,11 +898,11 @@ function playClick() {
         source.start(now);
 
     } catch (error) {
-        /* Sound is optional if the phone blocks it. */
+        /* Sound is optional. */
     }
 }
 
-/* Change main interface language */
+/* Main language selection */
 
 function setLanguage(language) {
     if (isSpeaking) {
@@ -785,14 +953,10 @@ function setLanguage(language) {
         ? "Clear"
         : "Borrar";
 
-    greetingsPrompt.textContent = isEnglish
-        ? "Choose a greetings language"
-        : "Elige el idioma de los saludos";
-
     statusMessage.textContent = "";
 }
 
-/* Lock buttons while speech plays */
+/* Disable buttons during speech */
 
 function setSpeakingState(speaking) {
     isSpeaking = speaking;
@@ -813,7 +977,7 @@ function setSpeakingState(speaking) {
     });
 }
 
-/* Speak text in a specified language */
+/* Text-to-speech */
 
 function speakText(text, language) {
     if (isSpeaking) {
@@ -901,13 +1065,14 @@ function speakText(text, language) {
     }
 }
 
-/* Main Speak button */
+/* Main Speak and Clear */
 
 function speakMessage() {
-    speakText(messageBox.value, currentLanguage);
+    speakText(
+        messageBox.value,
+        currentLanguage
+    );
 }
-
-/* Main Clear button */
 
 function clearMessage() {
     if (isSpeaking) {
@@ -918,7 +1083,7 @@ function clearMessage() {
     statusMessage.textContent = "";
 }
 
-/* Display greeting buttons */
+/* Create greeting buttons */
 
 function showGreetings(language) {
     if (isSpeaking) {
@@ -932,15 +1097,42 @@ function showGreetings(language) {
         : "Saludos en español";
 
     phrases.forEach(phrase => {
-        const button = document.createElement("button");
+
+        /* Category heading */
+
+        if (phrase.category) {
+            const heading =
+                document.createElement("h3");
+
+            heading.className = "category-heading";
+            heading.textContent = phrase[language];
+            heading.lang = language;
+
+            phraseGrid.appendChild(heading);
+            return;
+        }
+
+        /* Phrase button */
+
+        const button =
+            document.createElement("button");
 
         button.type = "button";
 
         button.className =
-            "phrase-button press-button " + phrase.color;
+            "phrase-button press-button " +
+            phrase.color;
 
         if (phrase.introduction) {
-            button.classList.add("introduction-button");
+            button.classList.add(
+                "introduction-button"
+            );
+        }
+
+        if (phrase.thankYou) {
+            button.classList.add(
+                "thank-you-button"
+            );
         }
 
         const text = phrase[language];
@@ -968,46 +1160,54 @@ function showGreetings(language) {
 
     requestAnimationFrame(() => {
         greetingsSection.scrollIntoView({
-            behavior: reducedMotion ? "auto" : "smooth",
+            behavior: reducedMotion
+                ? "auto"
+                : "smooth",
             block: "start"
         });
     });
 }
 
-/* Main button events */
+/* Button events */
 
 englishButton.addEventListener("click", () => {
     if (isSpeaking) return;
+
     playClick();
     setLanguage("en");
 });
 
 spanishButton.addEventListener("click", () => {
     if (isSpeaking) return;
+
     playClick();
     setLanguage("es");
 });
 
 speakButton.addEventListener("click", () => {
     if (isSpeaking) return;
+
     playClick();
     speakMessage();
 });
 
 clearButton.addEventListener("click", () => {
     if (isSpeaking) return;
+
     playClick();
     clearMessage();
 });
 
 englishGreetings.addEventListener("click", () => {
     if (isSpeaking) return;
+
     playClick();
     showGreetings("en");
 });
 
 spanishGreetings.addEventListener("click", () => {
     if (isSpeaking) return;
+
     playClick();
     showGreetings("es");
 });

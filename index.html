@@ -11,12 +11,14 @@
         body {
             background-color: #756039;
             color: #F4EBDD;
-
             font-family: Georgia, serif;
-
             text-align: center;
-
             margin: 0;
+            padding: 0;
+        }
+
+        /* Main website */
+        .main-content {
             padding: 40px 20px;
         }
 
@@ -25,8 +27,80 @@
             margin-bottom: 30px;
         }
 
-        p {
-            font-size: 24px;
+        /* Welcome screen */
+        .welcome-screen {
+            position: fixed;
+            inset: 0;
+            background-color: #17140F;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            z-index: 1000;
+
+            animation: fadeAway 1s ease forwards;
+            animation-delay: 3.5s;
+        }
+
+        .welcome-text {
+            font-size: 36px;
+            color: #F4EBDD;
+            opacity: 0;
+
+            animation: welcomeGlow 3s ease forwards;
+        }
+
+        /* Welcome text animation */
+        @keyframes welcomeGlow {
+            0% {
+                opacity: 0;
+            }
+
+            35% {
+                opacity: 0.85;
+            }
+
+            45% {
+                opacity: 0.75;
+            }
+
+            55% {
+                opacity: 1;
+            }
+
+            70% {
+                opacity: 0.92;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Fade away welcome screen */
+        @keyframes fadeAway {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            .welcome-text {
+                animation: none;
+                opacity: 1;
+            }
+
+            .welcome-screen {
+                animation: fadeAway 0.2s ease forwards;
+                animation-delay: 0.5s;
+            }
         }
     </style>
 
@@ -34,9 +108,19 @@
 
 <body>
 
-    <h1>Autistic Lemon Talker</h1>
+    <!-- Opening welcome screen -->
+    <div class="welcome-screen">
+        <div class="welcome-text">
+            Welcome Friend
+        </div>
+    </div>
 
-    <p>Welcome Friend</p>
+    <!-- Main website -->
+    <main class="main-content">
+
+        <h1>Autistic Lemon Talker</h1>
+
+    </main>
 
 </body>
 

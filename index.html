@@ -17,7 +17,6 @@
             padding: 0;
         }
 
-        /* Main website */
         .main-content {
             padding: 40px 20px;
         }
@@ -57,7 +56,7 @@
             border: 3px solid #29251F;
         }
 
-        /* Message entry area */
+        /* Message entry */
         .message-area {
             max-width: 500px;
             margin: 35px auto;
@@ -110,9 +109,7 @@
             font-size: 21px;
             font-weight: bold;
             cursor: pointer;
-
             box-shadow: 0 5px 0 #40372A;
-
             transition:
                 background-color 0.1s,
                 transform 0.1s,
@@ -175,7 +172,7 @@
             }
         }
 
-        /* Smaller phone screens */
+        /* Small phones */
         @media (max-width: 360px) {
             .language-buttons {
                 gap: 10px;
@@ -191,7 +188,7 @@
             }
         }
 
-        /* Accessibility */
+        /* Reduced motion accessibility */
         @media (prefers-reduced-motion: reduce) {
             .welcome-text {
                 animation: none;
@@ -209,19 +206,17 @@
             }
         }
     </style>
-
 </head>
 
 <body>
 
-    <!-- Opening welcome screen -->
+    <!-- Welcome animation -->
     <div class="welcome-screen">
         <div class="welcome-text">
             Welcome Friend
         </div>
     </div>
 
-    <!-- Main website -->
     <main class="main-content">
 
         <h1>Autistic Lemon Talker</h1>
@@ -233,8 +228,7 @@
                 id="englishButton"
                 class="language-button selected"
                 type="button"
-                aria-pressed="true"
-                onclick="setLanguage('en')">
+                aria-pressed="true">
                 English
             </button>
 
@@ -242,8 +236,7 @@
                 id="spanishButton"
                 class="language-button"
                 type="button"
-                aria-pressed="false"
-                onclick="setLanguage('es')">
+                aria-pressed="false">
                 Español
             </button>
 
@@ -267,7 +260,7 @@
 
         </div>
 
-        <!-- Speak and Clear buttons -->
+        <!-- Action buttons -->
         <div class="action-buttons">
 
             <button
@@ -286,61 +279,221 @@
 
         </div>
 
+        <p id="statusMessage" role="status" aria-live="polite"></p>
+
     </main>
 
     <script>
+        let currentLanguage = "en";
+        let isSpeaking = false;
+
+        const englishButton =
+            document.getElementById("englishButton");
+
+        const spanishButton =
+            document.getElementById("spanishButton");
+
+        const messageLabel =
+            document.getElementById("messageLabel");
+
+        const messageBox =
+            document.getElementById("messageBox");
+
+        const speakButton =
+            document.getElementById("speakButton");
+
+        const clearButton =
+            document.getElementById("clearButton");
+
+        const statusMessage =
+            document.getElementById("statusMessage");
+
+        const speechSupported =
+            "speechSynthesis" in window &&
+            "SpeechSynthesisUtterance" in window;
+
+        /* Change website language */
         function setLanguage(language) {
-            const englishButton =
-                document.getElementById("englishButton");
+            if (isSpeaking) {
+                return;
+            }
 
-            const spanishButton =
-                document.getElementById("spanishButton");
+            currentLanguage = language;
 
-            const messageLabel =
-                document.getElementById("messageLabel");
+            const isEnglish = language === "en";
 
-            const messageBox =
-                document.getElementById("messageBox");
+            englishButton.classList.toggle(
+                "selected", isEnglish
+            );
 
-            const speakButton =
-                document.getElementById("speakButton");
+            spanishButton.classList.toggle(
+                "selected", !isEnglish
+            );
 
-            const clearButton =
-                document.getElementById("clearButton");
+            englishButton.setAttribute(
+                "aria-pressed", String(isEnglish)
+            );
 
-            if (language === "en") {
-                englishButton.classList.add("selected");
-                spanishButton.classList.remove("selected");
+            spanishButton.setAttribute(
+                "aria-pressed", String(!isEnglish)
+            );
 
-                englishButton.setAttribute("aria-pressed", "true");
-                spanishButton.setAttribute("aria-pressed", "false");
+            document.documentElement.lang = language;
 
-                document.documentElement.lang = "en";
+            messageLabel.textContent = isEnglish
+                ? "Enter your message"
+                : "Escribe tu mensaje";
 
-                messageLabel.textContent = "Enter your message";
-                messageBox.placeholder = "Type your message here...";
-                messageBox.lang = "en";
+            messageBox.placeholder = isEnglish
+                ? "Type your message here..."
+                : "Escribe tu mensaje aquí...";
 
-                speakButton.textContent = "Speak";
-                clearButton.textContent = "Clear";
+            messageBox.lang = language;
 
-            } else {
-                spanishButton.classList.add("selected");
-                englishButton.classList.remove("selected");
+            speakButton.textContent = isEnglish
+                ? "Speak"
+                : "Hablar";
 
-                spanishButton.setAttribute("aria-pressed", "true");
-                englishButton.setAttribute("aria-pressed", "false");
+            clearButton.textContent = isEnglish
+                ? "Clear"
+                : "Borrar";
 
-                document.documentElement.lang = "es";
+            statusMessage.textContent = "";
+        }
 
-                messageLabel.textContent = "Escribe tu mensaje";
-                messageBox.placeholder = "Escribe tu mensaje aquí...";
-                messageBox.lang = "es";
+        /* Enable or disable buttons */
+        function setSpeakingState(speaking) {
+            isSpeaking = speaking;
 
-                speakButton.textContent = "Hablar";
-                clearButton.textContent = "Borrar";
+            speakButton.disabled = speaking;
+            clearButton.disabled = speaking;
+
+            englishButton.disabled = speaking;
+            spanishButton.disabled = speaking;
+        }
+
+        /* Read the message aloud */
+        function speakMessage() {
+            if (isSpeaking) {
+                return;
+            }
+
+            const text = messageBox.value.trim();
+
+            if (text.length === 0) {
+                statusMessage.textContent =
+                    currentLanguage === "en"
+                    ? "Please enter a message first."
+                    : "Primero escribe un mensaje.";
+
+                return;
+            }
+
+            if (!speechSupported) {
+                statusMessage.textContent =
+                    currentLanguage === "en"
+                    ? "Speech is not supported on this browser."
+                    : "Este navegador no admite voz.";
+
+                return;
+            }
+
+            const utterance =
+                new SpeechSynthesisUtterance(text);
+
+            const languageCode =
+                currentLanguage === "en"
+                ? "en-US"
+                : "es-ES";
+
+            utterance.lang = languageCode;
+            utterance.rate = 1;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+
+            /* Choose an available matching voice */
+            const voices =
+                window.speechSynthesis.getVoices();
+
+            const matchingVoice = voices.find(
+                voice => voice.lang.toLowerCase()
+                    .startsWith(currentLanguage)
+            );
+
+            if (matchingVoice) {
+                utterance.voice = matchingVoice;
+            }
+
+            /* Playback completed */
+            utterance.onend = function() {
+                setSpeakingState(false);
+
+                statusMessage.textContent =
+                    currentLanguage === "en"
+                    ? "Finished reading."
+                    : "Lectura terminada.";
+            };
+
+            /* Playback error */
+            utterance.onerror = function() {
+                setSpeakingState(false);
+
+                statusMessage.textContent =
+                    currentLanguage === "en"
+                    ? "Unable to complete speech playback."
+                    : "No se pudo completar la lectura.";
+            };
+
+            setSpeakingState(true);
+
+            statusMessage.textContent =
+                currentLanguage === "en"
+                ? "Reading your message..."
+                : "Leyendo tu mensaje...";
+
+            try {
+                window.speechSynthesis.speak(utterance);
+            } catch (error) {
+                setSpeakingState(false);
+
+                statusMessage.textContent =
+                    currentLanguage === "en"
+                    ? "Unable to start speech."
+                    : "No se pudo iniciar la lectura.";
             }
         }
+
+        /* Clear the message */
+        function clearMessage() {
+            if (isSpeaking) {
+                return;
+            }
+
+            messageBox.value = "";
+            statusMessage.textContent = "";
+        }
+
+        /* Button events */
+        englishButton.addEventListener(
+            "click",
+            () => setLanguage("en")
+        );
+
+        spanishButton.addEventListener(
+            "click",
+            () => setLanguage("es")
+        );
+
+        speakButton.addEventListener(
+            "click",
+            speakMessage
+        );
+
+        clearButton.addEventListener(
+            "click",
+            clearMessage
+        );
+
     </script>
 
 </body>

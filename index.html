@@ -16,7 +16,6 @@
     --charcoal: #29251F;
     --sage: #B8C9A0;
     --rose: #E7A5AC;
-    --lemon: #F1D990;
 }
 
 * {
@@ -40,8 +39,6 @@ body {
     margin: auto;
     padding: 12px 20px 80px;
 }
-
-/* Website title */
 
 h1 {
     font-size: 32px;
@@ -94,41 +91,21 @@ button:disabled {
     margin: 12px 0 105px;
 }
 
+/* Unselected language is darker */
+
 .language-button {
-    position: relative;
-    overflow: visible;
     background: #CFC3AA;
     padding: 12px 18px;
     min-height: 48px;
     font-size: 17px;
 }
 
+/* Selected language is lighter */
+/* No selection dot */
+
 .language-button.selected {
     background: var(--eggshell);
     border-width: 3px;
-}
-
-/* Lemon-yellow selection dot */
-
-.language-button.selected::after {
-    content: "";
-    position: absolute;
-
-    top: -6px;
-    left: -6px;
-
-    width: 13px;
-    height: 13px;
-
-    background-color: var(--lemon);
-
-    border: 2px solid #66532E;
-    border-radius: 50%;
-
-    box-shadow:
-        0 0 5px rgba(241, 217, 144, 0.8);
-
-    pointer-events: none;
 }
 
 /* Clear and Speak */
@@ -686,8 +663,6 @@ const phrases = [
         color: "lavender"
     },
 
-    /* New responses */
-
     {
         en: "I dunno?",
         es: "No sé",
@@ -874,6 +849,16 @@ const phrases = [
         spokenEn: "Nine",
         spokenEs: "Nueve",
         color: "eggshell"
+    },
+
+    /* New zero button */
+
+    {
+        en: "0",
+        es: "0",
+        spokenEn: "Zero",
+        spokenEs: "Cero",
+        color: "green"
     }
 
 ];

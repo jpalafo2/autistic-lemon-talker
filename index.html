@@ -27,18 +27,45 @@
             margin-bottom: 30px;
         }
 
+        /* Language buttons */
+        .language-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .language-button {
+            background-color: #F0E8D8;
+            color: #29251F;
+            border: 2px solid #29251F;
+            border-radius: 12px;
+            padding: 15px 25px;
+            font-family: Georgia, serif;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .language-button:active {
+            background-color: #CFC3AA;
+            transform: translateY(2px);
+        }
+
+        .language-button.selected {
+            background-color: #CFC3AA;
+            border: 3px solid #29251F;
+        }
+
         /* Welcome screen */
         .welcome-screen {
             position: fixed;
             inset: 0;
             background-color: #17140F;
-
             display: flex;
             justify-content: center;
             align-items: center;
-
             z-index: 1000;
-
             animation: fadeAway 1s ease forwards;
             animation-delay: 3.5s;
         }
@@ -47,38 +74,18 @@
             font-size: 36px;
             color: #F4EBDD;
             opacity: 0;
-
             animation: welcomeGlow 3s ease forwards;
         }
 
-        /* Welcome text animation */
         @keyframes welcomeGlow {
-            0% {
-                opacity: 0;
-            }
-
-            35% {
-                opacity: 0.85;
-            }
-
-            45% {
-                opacity: 0.75;
-            }
-
-            55% {
-                opacity: 1;
-            }
-
-            70% {
-                opacity: 0.92;
-            }
-
-            100% {
-                opacity: 1;
-            }
+            0% { opacity: 0; }
+            35% { opacity: 0.85; }
+            45% { opacity: 0.75; }
+            55% { opacity: 1; }
+            70% { opacity: 0.92; }
+            100% { opacity: 1; }
         }
 
-        /* Fade away welcome screen */
         @keyframes fadeAway {
             from {
                 opacity: 1;
@@ -120,8 +127,44 @@
 
         <h1>Autistic Lemon Talker</h1>
 
+        <div class="language-buttons">
+
+            <button
+                id="englishButton"
+                class="language-button selected"
+                onclick="setLanguage('en')">
+                English
+            </button>
+
+            <button
+                id="spanishButton"
+                class="language-button"
+                onclick="setLanguage('es')">
+                Español
+            </button>
+
+        </div>
+
     </main>
+
+    <script>
+        function setLanguage(language) {
+            const englishButton = document.getElementById("englishButton");
+            const spanishButton = document.getElementById("spanishButton");
+
+            if (language === "en") {
+                englishButton.classList.add("selected");
+                spanishButton.classList.remove("selected");
+                document.documentElement.lang = "en";
+            } else {
+                spanishButton.classList.add("selected");
+                englishButton.classList.remove("selected");
+                document.documentElement.lang = "es";
+            }
+        }
+    </script>
 
 </body>
 
 </html>
+

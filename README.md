@@ -1,7 +1,8 @@
 # Autistic Lemon Talker 🍋
 
-Autistic Lemon Talker is a free tool designed for people on the Autism Spectrum. 
-It's a bilingual text-to-speech website designed primarily for mobile devices.
+Autistic Lemon Talker is a free text-to-speech website 
+created with autistic people in mind. 
+It supports English and Spanish and is designed to be easy to use on mobile devices.
 
 The website allows users to type messages and have them spoken
 aloud in English or Spanish.

@@ -57,6 +57,44 @@
             border: 3px solid #29251F;
         }
 
+        /* Message entry area */
+        .message-area {
+            max-width: 500px;
+            margin: 35px auto;
+            text-align: left;
+        }
+
+        .message-label {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .message-box {
+            width: 100%;
+            min-height: 180px;
+            box-sizing: border-box;
+
+            background-color: #E8DDC8;
+            color: #29251F;
+
+            border: 2px solid #29251F;
+            border-radius: 14px;
+
+            padding: 18px;
+
+            font-family: Georgia, serif;
+            font-size: 18px;
+            line-height: 1.5;
+
+            resize: vertical;
+        }
+
+        .message-box:focus {
+            outline: 3px solid #F4EBDD;
+            outline-offset: 3px;
+        }
+
         /* Welcome screen */
         .welcome-screen {
             position: fixed;
@@ -127,6 +165,7 @@
 
         <h1>Autistic Lemon Talker</h1>
 
+        <!-- Language selection -->
         <div class="language-buttons">
 
             <button
@@ -145,26 +184,11 @@
 
         </div>
 
-    </main>
+        <!-- Message entry -->
+        <div class="message-area">
 
-    <script>
-        function setLanguage(language) {
-            const englishButton = document.getElementById("englishButton");
-            const spanishButton = document.getElementById("spanishButton");
-
-            if (language === "en") {
-                englishButton.classList.add("selected");
-                spanishButton.classList.remove("selected");
-                document.documentElement.lang = "en";
-            } else {
-                spanishButton.classList.add("selected");
-                englishButton.classList.remove("selected");
-                document.documentElement.lang = "es";
-            }
-        }
-    </script>
-
-</body>
-
-</html>
-
+            <label
+                id="messageLabel"
+                class="message-label"
+                for="messageBox">
+                Enter your message

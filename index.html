@@ -34,7 +34,7 @@ body {
     text-align: center;
 }
 
-/* Main website layout */
+/* Main website */
 
 .main-content {
     max-width: 650px;
@@ -90,7 +90,9 @@ button:disabled {
     display: flex;
     justify-content: center;
     gap: 20px;
-    margin: 12px 0 20px;
+
+    /* Extra space below language selection */
+    margin: 12px 0 45px;
 }
 
 .language-button {
@@ -104,7 +106,7 @@ button:disabled {
     border-width: 3px;
 }
 
-/* Clear and Speak buttons */
+/* Clear and Speak */
 
 .action-buttons {
     display: flex;
@@ -165,7 +167,7 @@ button:disabled {
     outline-offset: 3px;
 }
 
-/* Status messages */
+/* Status */
 
 .status-message {
     min-height: 28px;
@@ -175,7 +177,8 @@ button:disabled {
 /* Greetings selection */
 
 .greetings-selection {
-    margin-top: 65px;
+    /* Increased from 65px to 100px */
+    margin-top: 100px;
 }
 
 .greetings-menu {
@@ -226,7 +229,7 @@ button:disabled {
     overflow-wrap: break-word;
 }
 
-/* Special introduction */
+/* Pink glowing introduction */
 
 .introduction-button {
     grid-column: 1 / -1;
@@ -246,7 +249,7 @@ button:disabled {
         0 0 10px #D98BAE;
 }
 
-/* Centered Thank You button */
+/* Centered Thank You */
 
 .thank-you-button {
     grid-column: 1 / -1;
@@ -385,7 +388,7 @@ button:disabled {
     }
 }
 
-/* Reduced motion accessibility */
+/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -446,7 +449,7 @@ button:disabled {
 
     </div>
 
-    <!-- Clear and Speak ABOVE the text box -->
+    <!-- Clear and Speak -->
 
     <div class="action-buttons">
 
@@ -466,7 +469,7 @@ button:disabled {
 
     </div>
 
-    <!-- Message box without visible label -->
+    <!-- Message box -->
 
     <div class="message-area">
 
@@ -487,7 +490,7 @@ button:disabled {
         role="status"
         aria-live="polite"></p>
 
-    <!-- Greetings language selection -->
+    <!-- Greetings selection -->
 
     <section class="greetings-selection">
 
@@ -645,16 +648,18 @@ const phrases = [
         color: "rose"
     },
 
-    {
-        en: "Good",
-        es: "Bien",
-        color: "green"
-    },
+    /* Swapped: Bad first, Good second */
 
     {
         en: "Bad",
         es: "Mal",
         color: "purple"
+    },
+
+    {
+        en: "Good",
+        es: "Bien",
+        color: "green"
     },
 
     {
@@ -845,7 +850,7 @@ function playClick() {
     }
 }
 
-/* Change main interface language */
+/* Change language */
 
 function setLanguage(language) {
     if (isSpeaking) {
@@ -902,7 +907,7 @@ function setLanguage(language) {
     statusMessage.textContent = "";
 }
 
-/* Disable buttons while speaking */
+/* Disable buttons during speech */
 
 function setSpeakingState(speaking) {
     isSpeaking = speaking;
@@ -1011,7 +1016,7 @@ function speakText(text, language) {
     }
 }
 
-/* Main Speak button */
+/* Speak and Clear */
 
 function speakMessage() {
     speakText(
@@ -1019,8 +1024,6 @@ function speakMessage() {
         currentLanguage
     );
 }
-
-/* Main Clear button */
 
 function clearMessage() {
     if (isSpeaking) {
@@ -1031,7 +1034,7 @@ function clearMessage() {
     statusMessage.textContent = "";
 }
 
-/* Create greeting buttons */
+/* Show greetings */
 
 function showGreetings(language) {
     if (isSpeaking) {

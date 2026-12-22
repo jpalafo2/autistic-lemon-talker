@@ -74,25 +74,65 @@
             width: 100%;
             min-height: 180px;
             box-sizing: border-box;
-
             background-color: #E8DDC8;
             color: #29251F;
-
             border: 2px solid #29251F;
             border-radius: 14px;
-
             padding: 18px;
-
             font-family: Georgia, serif;
             font-size: 18px;
             line-height: 1.5;
-
             resize: vertical;
         }
 
         .message-box:focus {
             outline: 3px solid #F4EBDD;
             outline-offset: 3px;
+        }
+
+        /* Speak and Clear buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            max-width: 500px;
+            margin: 35px auto;
+        }
+
+        .action-button {
+            flex: 1;
+            min-height: 64px;
+            background-color: #F0E8D8;
+            color: #29251F;
+            border: 2px solid #29251F;
+            border-radius: 14px;
+            font-family: Georgia, serif;
+            font-size: 21px;
+            font-weight: bold;
+            cursor: pointer;
+
+            box-shadow: 0 5px 0 #40372A;
+
+            transition:
+                background-color 0.1s,
+                transform 0.1s,
+                box-shadow 0.1s;
+        }
+
+        .action-button:active {
+            background-color: #C3B394;
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #40372A;
+        }
+
+        .action-button:focus-visible {
+            outline: 3px solid #F4EBDD;
+            outline-offset: 4px;
+        }
+
+        .action-button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
         }
 
         /* Welcome screen */
@@ -135,6 +175,22 @@
             }
         }
 
+        /* Smaller phone screens */
+        @media (max-width: 360px) {
+            .language-buttons {
+                gap: 10px;
+            }
+
+            .language-button {
+                padding: 12px 16px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 24px;
+            }
+        }
+
         /* Accessibility */
         @media (prefers-reduced-motion: reduce) {
             .welcome-text {
@@ -145,6 +201,11 @@
             .welcome-screen {
                 animation: fadeAway 0.2s ease forwards;
                 animation-delay: 0.5s;
+            }
+
+            .action-button,
+            .language-button {
+                transition: none;
             }
         }
     </style>
@@ -171,6 +232,8 @@
             <button
                 id="englishButton"
                 class="language-button selected"
+                type="button"
+                aria-pressed="true"
                 onclick="setLanguage('en')">
                 English
             </button>
@@ -178,6 +241,8 @@
             <button
                 id="spanishButton"
                 class="language-button"
+                type="button"
+                aria-pressed="false"
                 onclick="setLanguage('es')">
                 Español
             </button>
@@ -202,19 +267,53 @@
 
         </div>
 
+        <!-- Speak and Clear buttons -->
+        <div class="action-buttons">
+
+            <button
+                id="speakButton"
+                class="action-button"
+                type="button">
+                Speak
+            </button>
+
+            <button
+                id="clearButton"
+                class="action-button"
+                type="button">
+                Clear
+            </button>
+
+        </div>
+
     </main>
 
     <script>
         function setLanguage(language) {
-            const englishButton = document.getElementById("englishButton");
-            const spanishButton = document.getElementById("spanishButton");
+            const englishButton =
+                document.getElementById("englishButton");
 
-            const messageLabel = document.getElementById("messageLabel");
-            const messageBox = document.getElementById("messageBox");
+            const spanishButton =
+                document.getElementById("spanishButton");
+
+            const messageLabel =
+                document.getElementById("messageLabel");
+
+            const messageBox =
+                document.getElementById("messageBox");
+
+            const speakButton =
+                document.getElementById("speakButton");
+
+            const clearButton =
+                document.getElementById("clearButton");
 
             if (language === "en") {
                 englishButton.classList.add("selected");
                 spanishButton.classList.remove("selected");
+
+                englishButton.setAttribute("aria-pressed", "true");
+                spanishButton.setAttribute("aria-pressed", "false");
 
                 document.documentElement.lang = "en";
 
@@ -222,15 +321,24 @@
                 messageBox.placeholder = "Type your message here...";
                 messageBox.lang = "en";
 
+                speakButton.textContent = "Speak";
+                clearButton.textContent = "Clear";
+
             } else {
                 spanishButton.classList.add("selected");
                 englishButton.classList.remove("selected");
+
+                spanishButton.setAttribute("aria-pressed", "true");
+                englishButton.setAttribute("aria-pressed", "false");
 
                 document.documentElement.lang = "es";
 
                 messageLabel.textContent = "Escribe tu mensaje";
                 messageBox.placeholder = "Escribe tu mensaje aquí...";
                 messageBox.lang = "es";
+
+                speakButton.textContent = "Hablar";
+                clearButton.textContent = "Borrar";
             }
         }
     </script>

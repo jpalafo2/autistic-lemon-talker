@@ -89,27 +89,29 @@ button:disabled {
     display: flex;
     justify-content: center;
     gap: 20px;
-
-    /* More space above Clear and Speak */
     margin: 12px 0 105px;
 }
+
+/* Unselected language is darker */
 
 .language-button {
     position: relative;
     overflow: visible;
 
-    background: var(--eggshell);
+    background: #CFC3AA;
     padding: 12px 18px;
     min-height: 48px;
     font-size: 17px;
 }
 
+/* Selected language is lighter */
+
 .language-button.selected {
-    background: #CFC3AA;
+    background: #F0E8D8;
     border-width: 3px;
 }
 
-/* More visible pink selection indicator */
+/* Pink selection dot */
 
 .language-button.selected::after {
     content: "";
@@ -212,10 +214,10 @@ button:disabled {
     margin: auto;
 }
 
-/* Darker warm eggshell */
+/* Darker earthy beige */
 
 .greetings-menu button {
-    background: #CFC1A7;
+    background: #BDAE92;
     min-height: 70px;
     padding: 12px;
     font-size: 18px;

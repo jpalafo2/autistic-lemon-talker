@@ -69,11 +69,7 @@ button:disabled {
     border: 2px solid var(--charcoal);
     border-radius: 14px;
     box-shadow: 0 5px 0 #40372A;
-
-    transition:
-        transform 0.1s,
-        filter 0.1s,
-        box-shadow 0.1s;
+    transition: transform 0.1s, filter 0.1s, box-shadow 0.1s;
 }
 
 .press-button:active:not(:disabled) {
@@ -91,14 +87,14 @@ button:disabled {
     margin: 12px 0 105px;
 }
 
+/* Slightly smaller language buttons */
+
 .language-button {
     background: #CFC3AA;
-    padding: 12px 18px;
-    min-height: 48px;
-    font-size: 17px;
+    padding: 10px 15px;
+    min-height: 44px;
+    font-size: 16px;
 }
-
-/* Selected language */
 
 .language-button.selected {
     background: var(--eggshell);
@@ -111,20 +107,14 @@ button:disabled {
 .language-button.selected::after {
     content: "";
     position: absolute;
-
     top: -6px;
     left: -6px;
-
     width: 13px;
     height: 13px;
-
     background-color: #F1D990;
-
     border: 2px solid #66532E;
     border-radius: 50%;
-
     box-shadow: 0 0 5px rgba(241, 217, 144, 0.8);
-
     pointer-events: none;
 }
 
@@ -161,9 +151,11 @@ button:disabled {
     text-align: left;
 }
 
+/* Taller text box */
+
 .message-box {
     width: 100%;
-    min-height: 220px;
+    min-height: 300px;
     padding: 18px;
 
     background: #E8DDC8;
@@ -257,7 +249,6 @@ button:disabled {
     background: var(--eggshell);
     min-height: 110px;
     font-size: 22px;
-
     box-shadow:
         0 5px 0 #40372A,
         0 0 12px #E8A5C1,
@@ -308,13 +299,10 @@ button:disabled {
     position: fixed;
     inset: 0;
     background: #17140F;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     z-index: 1000;
-
     animation: fadeAway 1s ease forwards;
     animation-delay: 4.5s;
 }
@@ -323,7 +311,6 @@ button:disabled {
     font-size: 36px;
     color: var(--ivory);
     opacity: 0;
-
     animation: welcomeGlow 4s ease forwards;
 }
 
@@ -338,55 +325,35 @@ button:disabled {
 }
 
 @keyframes fadeAway {
-    from {
-        opacity: 1;
-    }
-
-    to {
-        opacity: 0;
-        visibility: hidden;
-    }
+    from { opacity: 1; }
+    to { opacity: 0; visibility: hidden; }
 }
 
 /* Small phones */
 
 @media (max-width: 360px) {
-    .language-buttons {
-        gap: 10px;
-    }
+    .language-buttons { gap: 10px; }
 
     .language-button {
-        padding: 11px 15px;
-        font-size: 16px;
+        padding: 10px 13px;
+        font-size: 15px;
     }
 
-    .phrase-grid {
-        gap: 15px;
-    }
-
-    .phrase-button {
-        font-size: 18px;
-    }
+    .phrase-grid { gap: 15px; }
+    .phrase-button { font-size: 18px; }
 
     .thank-you-button {
         width: calc((100% - 15px) / 2);
     }
 
-    .greetings-menu {
-        gap: 12px;
-    }
-
-    .greetings-menu button {
-        font-size: 16px;
-    }
+    .greetings-menu { gap: 12px; }
+    .greetings-menu button { font-size: 16px; }
 }
 
 /* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
+    html { scroll-behavior: auto; }
 
     .welcome-text {
         animation: none;
@@ -398,9 +365,7 @@ button:disabled {
         animation-delay: 0.5s;
     }
 
-    .press-button {
-        transition: none;
-    }
+    .press-button { transition: none; }
 }
 
 </style>
@@ -411,32 +376,26 @@ button:disabled {
 <!-- Welcome animation -->
 
 <div class="welcome-screen" aria-hidden="true">
-    <div class="welcome-text">
-        Welcome Friend
-    </div>
+    <div class="welcome-text">Welcome Friend</div>
 </div>
 
 <main class="main-content">
 
     <h1>Autistic Lemon Talker</h1>
 
-    <!-- Language selection -->
+    <!-- Language buttons -->
 
     <div class="language-buttons">
 
-        <button
-            id="englishButton"
+        <button id="englishButton"
             class="language-button press-button selected"
-            type="button"
-            aria-pressed="true">
+            type="button" aria-pressed="true">
             English
         </button>
 
-        <button
-            id="spanishButton"
+        <button id="spanishButton"
             class="language-button press-button"
-            type="button"
-            aria-pressed="false">
+            type="button" aria-pressed="false">
             Español
         </button>
 
@@ -446,15 +405,13 @@ button:disabled {
 
     <div class="action-buttons">
 
-        <button
-            id="clearButton"
+        <button id="clearButton"
             class="action-button clear-button press-button"
             type="button">
             Clear
         </button>
 
-        <button
-            id="speakButton"
+        <button id="speakButton"
             class="action-button speak-button press-button"
             type="button">
             Speak
@@ -462,12 +419,11 @@ button:disabled {
 
     </div>
 
-    <!-- Message box -->
+    <!-- Taller message box -->
 
     <div class="message-area">
 
-        <textarea
-            id="messageBox"
+        <textarea id="messageBox"
             class="message-box"
             lang="en"
             aria-label="Enter your message"
@@ -477,8 +433,7 @@ button:disabled {
 
     <!-- Reading status -->
 
-    <p
-        id="statusMessage"
+    <p id="statusMessage"
         class="status-message"
         role="status"
         aria-live="polite"></p>
@@ -489,15 +444,13 @@ button:disabled {
 
         <div class="greetings-menu">
 
-            <button
-                id="englishGreetings"
+            <button id="englishGreetings"
                 class="press-button"
                 type="button">
                 English Greetings
             </button>
 
-            <button
-                id="spanishGreetings"
+            <button id="spanishGreetings"
                 class="press-button"
                 type="button">
                 Español Saludos
@@ -509,20 +462,15 @@ button:disabled {
 
     <!-- Greeting buttons -->
 
-    <section
-        id="greetingsSection"
+    <section id="greetingsSection"
         class="greetings-section"
         hidden>
 
-        <h2
-            id="greetingsTitle"
-            class="greetings-title">
-        </h2>
+        <h2 id="greetingsTitle"
+            class="greetings-title"></h2>
 
-        <div
-            id="phraseGrid"
-            class="phrase-grid">
-        </div>
+        <div id="phraseGrid"
+            class="phrase-grid"></div>
 
     </section>
 
@@ -532,38 +480,17 @@ button:disabled {
 
 /* Website elements */
 
-const englishButton =
-    document.getElementById("englishButton");
-
-const spanishButton =
-    document.getElementById("spanishButton");
-
-const messageBox =
-    document.getElementById("messageBox");
-
-const speakButton =
-    document.getElementById("speakButton");
-
-const clearButton =
-    document.getElementById("clearButton");
-
-const statusMessage =
-    document.getElementById("statusMessage");
-
-const englishGreetings =
-    document.getElementById("englishGreetings");
-
-const spanishGreetings =
-    document.getElementById("spanishGreetings");
-
-const greetingsSection =
-    document.getElementById("greetingsSection");
-
-const greetingsTitle =
-    document.getElementById("greetingsTitle");
-
-const phraseGrid =
-    document.getElementById("phraseGrid");
+const englishButton = document.getElementById("englishButton");
+const spanishButton = document.getElementById("spanishButton");
+const messageBox = document.getElementById("messageBox");
+const speakButton = document.getElementById("speakButton");
+const clearButton = document.getElementById("clearButton");
+const statusMessage = document.getElementById("statusMessage");
+const englishGreetings = document.getElementById("englishGreetings");
+const spanishGreetings = document.getElementById("spanishGreetings");
+const greetingsSection = document.getElementById("greetingsSection");
+const greetingsTitle = document.getElementById("greetingsTitle");
+const phraseGrid = document.getElementById("phraseGrid");
 
 /* State */
 
@@ -593,29 +520,11 @@ const phrases = [
         thankYou: true
     },
 
-    {
-        category: true,
-        en: "Greetings",
-        es: "Saludos"
-    },
+    { category: true, en: "Greetings", es: "Saludos" },
 
-    {
-        en: "Hello",
-        es: "Hola",
-        color: "yellow"
-    },
-
-    {
-        en: "Bye",
-        es: "Adiós",
-        color: "blue"
-    },
-
-    {
-        en: "Hi",
-        es: "Buenos días",
-        color: "yellow"
-    },
+    { en: "Hello", es: "Hola", color: "yellow" },
+    { en: "Bye", es: "Adiós", color: "blue" },
+    { en: "Hi", es: "Buenos días", color: "yellow" },
 
     {
         en: "Hi, how are you?",
@@ -623,41 +532,13 @@ const phrases = [
         color: "green"
     },
 
-    {
-        category: true,
-        en: "Responses",
-        es: "Respuestas"
-    },
+    { category: true, en: "Responses", es: "Respuestas" },
 
-    {
-        en: "Yes",
-        es: "Sí",
-        color: "green"
-    },
-
-    {
-        en: "No",
-        es: "No",
-        color: "rose"
-    },
-
-    {
-        en: "Bad",
-        es: "Mal",
-        color: "purple"
-    },
-
-    {
-        en: "Good",
-        es: "Bien",
-        color: "green"
-    },
-
-    {
-        en: "What?",
-        es: "¿Qué?",
-        color: "light-blue"
-    },
+    { en: "Yes", es: "Sí", color: "green" },
+    { en: "No", es: "No", color: "rose" },
+    { en: "Bad", es: "Mal", color: "purple" },
+    { en: "Good", es: "Bien", color: "green" },
+    { en: "What?", es: "¿Qué?", color: "light-blue" },
 
     {
         en: "I prefer not to",
@@ -665,77 +546,20 @@ const phrases = [
         color: "eggshell"
     },
 
-    {
-        en: "Repeat that",
-        es: "Repítelo",
-        color: "orange"
-    },
+    { en: "Repeat that", es: "Repítelo", color: "orange" },
+    { en: "Maybe", es: "Tal vez", color: "purple" },
+    { en: "I'm sorry", es: "Lo siento", color: "lavender" },
+    { en: "I dunno?", es: "No sé", color: "blue" },
+    { en: "Thinking", es: "Pensando", color: "yellow" },
+    { en: "I like it", es: "Me gusta", color: "green" },
+    { en: "Don't like it", es: "No me gusta", color: "rose" },
 
-    {
-        en: "Maybe",
-        es: "Tal vez",
-        color: "purple"
-    },
+    { category: true, en: "Needs", es: "Necesidades" },
 
-    {
-        en: "I'm sorry",
-        es: "Lo siento",
-        color: "lavender"
-    },
-
-    {
-        en: "I dunno?",
-        es: "No sé",
-        color: "blue"
-    },
-
-    {
-        en: "Thinking",
-        es: "Pensando",
-        color: "yellow"
-    },
-
-    {
-        en: "I like it",
-        es: "Me gusta",
-        color: "green"
-    },
-
-    {
-        en: "Don't like it",
-        es: "No me gusta",
-        color: "rose"
-    },
-
-    {
-        category: true,
-        en: "Needs",
-        es: "Necesidades"
-    },
-
-    {
-        en: "I'm hungry",
-        es: "Tengo hambre",
-        color: "orange"
-    },
-
-    {
-        en: "I'm thirsty",
-        es: "Tengo sed",
-        color: "light-blue"
-    },
-
-    {
-        en: "I'm tired",
-        es: "Estoy cansado",
-        color: "lavender"
-    },
-
-    {
-        en: "I'm sick",
-        es: "Estoy enfermo",
-        color: "rose"
-    },
+    { en: "I'm hungry", es: "Tengo hambre", color: "orange" },
+    { en: "I'm thirsty", es: "Tengo sed", color: "light-blue" },
+    { en: "I'm tired", es: "Estoy cansado", color: "lavender" },
+    { en: "I'm sick", es: "Estoy enfermo", color: "rose" },
 
     {
         en: "I'm not feeling good",
@@ -743,139 +567,66 @@ const phrases = [
         color: "light-blue"
     },
 
-    {
-        category: true,
-        en: "Feelings",
-        es: "Emociones"
-    },
+    { category: true, en: "Feelings", es: "Emociones" },
+
+    { en: "Sad", es: "Triste", color: "blue" },
+    { en: "I'm happy", es: "Estoy feliz", color: "green" },
+    { en: "Angry", es: "Enojado", color: "rose" },
+    { en: "Annoyed", es: "Fastidiado", color: "yellow" },
+    { en: "Excited", es: "Emocionado", color: "yellow" },
+    { en: "Confused", es: "Confundido", color: "purple" },
+    { en: "Anxious", es: "Ansioso", color: "lavender" },
+
+    { category: true, en: "Numbers", es: "Números" },
 
     {
-        en: "Sad",
-        es: "Triste",
-        color: "blue"
-    },
-
-    {
-        en: "I'm happy",
-        es: "Estoy feliz",
+        en: "1", es: "1",
+        spokenEn: "One", spokenEs: "Uno",
         color: "green"
     },
-
     {
-        en: "Angry",
-        es: "Enojado",
-        color: "rose"
-    },
-
-    {
-        en: "Annoyed",
-        es: "Fastidiado",
-        color: "yellow"
-    },
-
-    {
-        en: "Excited",
-        es: "Emocionado",
-        color: "yellow"
-    },
-
-    {
-        en: "Confused",
-        es: "Confundido",
-        color: "purple"
-    },
-
-    {
-        en: "Anxious",
-        es: "Ansioso",
-        color: "lavender"
-    },
-
-    /* Numbers */
-
-    {
-        category: true,
-        en: "Numbers",
-        es: "Números"
-    },
-
-    {
-        en: "1",
-        es: "1",
-        spokenEn: "One",
-        spokenEs: "Uno",
-        color: "green"
-    },
-
-    {
-        en: "2",
-        es: "2",
-        spokenEn: "Two",
-        spokenEs: "Dos",
+        en: "2", es: "2",
+        spokenEn: "Two", spokenEs: "Dos",
         color: "blue"
     },
-
     {
-        en: "3",
-        es: "3",
-        spokenEn: "Three",
-        spokenEs: "Tres",
+        en: "3", es: "3",
+        spokenEn: "Three", spokenEs: "Tres",
         color: "yellow"
     },
-
     {
-        en: "4",
-        es: "4",
-        spokenEn: "Four",
-        spokenEs: "Cuatro",
+        en: "4", es: "4",
+        spokenEn: "Four", spokenEs: "Cuatro",
         color: "purple"
     },
-
     {
-        en: "5",
-        es: "5",
-        spokenEn: "Five",
-        spokenEs: "Cinco",
+        en: "5", es: "5",
+        spokenEn: "Five", spokenEs: "Cinco",
         color: "orange"
     },
-
     {
-        en: "6",
-        es: "6",
-        spokenEn: "Six",
-        spokenEs: "Seis",
+        en: "6", es: "6",
+        spokenEn: "Six", spokenEs: "Seis",
         color: "lavender"
     },
-
     {
-        en: "7",
-        es: "7",
-        spokenEn: "Seven",
-        spokenEs: "Siete",
+        en: "7", es: "7",
+        spokenEn: "Seven", spokenEs: "Siete",
         color: "light-blue"
     },
-
     {
-        en: "8",
-        es: "8",
-        spokenEn: "Eight",
-        spokenEs: "Ocho",
+        en: "8", es: "8",
+        spokenEn: "Eight", spokenEs: "Ocho",
         color: "rose"
     },
-
     {
-        en: "9",
-        es: "9",
-        spokenEn: "Nine",
-        spokenEs: "Nueve",
+        en: "9", es: "9",
+        spokenEn: "Nine", spokenEs: "Nueve",
         color: "eggshell"
     },
-
     {
-        en: "0",
-        es: "0",
-        spokenEn: "Zero",
-        spokenEs: "Cero",
+        en: "0", es: "0",
+        spokenEn: "Zero", spokenEs: "Cero",
         color: "green"
     }
 
@@ -889,9 +640,7 @@ function playClick() {
             window.AudioContext ||
             window.webkitAudioContext;
 
-        if (!AudioContextClass) {
-            return;
-        }
+        if (!AudioContextClass) return;
 
         if (!audioContext) {
             audioContext = new AudioContextClass();
@@ -916,25 +665,18 @@ function playClick() {
                 -i / (data.length * 0.15)
             );
 
-            data[i] =
-                (Math.random() * 2 - 1) * decay;
+            data[i] = (Math.random() * 2 - 1) * decay;
         }
 
-        const source =
-            audioContext.createBufferSource();
-
+        const source = audioContext.createBufferSource();
         source.buffer = buffer;
 
-        const filter =
-            audioContext.createBiquadFilter();
-
+        const filter = audioContext.createBiquadFilter();
         filter.type = "bandpass";
         filter.frequency.value = 1800;
         filter.Q.value = 0.8;
 
-        const gain =
-            audioContext.createGain();
-
+        const gain = audioContext.createGain();
         gain.gain.setValueAtTime(0.9, now);
 
         gain.gain.exponentialRampToValueAtTime(
@@ -956,23 +698,14 @@ function playClick() {
 /* Change language */
 
 function setLanguage(language) {
-    if (isSpeaking) {
-        return;
-    }
+    if (isSpeaking) return;
 
     currentLanguage = language;
 
     const isEnglish = language === "en";
 
-    englishButton.classList.toggle(
-        "selected",
-        isEnglish
-    );
-
-    spanishButton.classList.toggle(
-        "selected",
-        !isEnglish
-    );
+    englishButton.classList.toggle("selected", isEnglish);
+    spanishButton.classList.toggle("selected", !isEnglish);
 
     englishButton.setAttribute(
         "aria-pressed",
@@ -1017,16 +750,12 @@ function setSpeakingState(speaking) {
 
     speakButton.disabled = speaking;
     clearButton.disabled = speaking;
-
     englishButton.disabled = speaking;
     spanishButton.disabled = speaking;
-
     englishGreetings.disabled = speaking;
     spanishGreetings.disabled = speaking;
 
-    document.querySelectorAll(
-        ".phrase-button"
-    ).forEach(button => {
+    document.querySelectorAll(".phrase-button").forEach(button => {
         button.disabled = speaking;
     });
 }
@@ -1034,30 +763,23 @@ function setSpeakingState(speaking) {
 /* Text-to-speech */
 
 function speakText(text, language) {
-    if (isSpeaking) {
-        return;
-    }
+    if (isSpeaking) return;
 
     if (!speechSupported) {
-        statusMessage.textContent =
-            currentLanguage === "en"
+        statusMessage.textContent = currentLanguage === "en"
             ? "Speech is not supported on this browser."
             : "Este navegador no admite voz.";
-
         return;
     }
 
     if (!text.trim()) {
-        statusMessage.textContent =
-            currentLanguage === "en"
+        statusMessage.textContent = currentLanguage === "en"
             ? "Please enter a message first."
             : "Primero escribe un mensaje.";
-
         return;
     }
 
-    const utterance =
-        new SpeechSynthesisUtterance(text);
+    const utterance = new SpeechSynthesisUtterance(text);
 
     utterance.lang = language === "en"
         ? "en-US"
@@ -1067,12 +789,10 @@ function speakText(text, language) {
     utterance.pitch = 1;
     utterance.volume = 1;
 
-    const voices =
-        window.speechSynthesis.getVoices();
+    const voices = window.speechSynthesis.getVoices();
 
-    const matchingVoice = voices.find(
-        voice => voice.lang.toLowerCase()
-            .startsWith(language)
+    const matchingVoice = voices.find(voice =>
+        voice.lang.toLowerCase().startsWith(language)
     );
 
     if (matchingVoice) {
@@ -1082,9 +802,7 @@ function speakText(text, language) {
     let finished = false;
 
     function finishSpeech(success) {
-        if (finished) {
-            return;
-        }
+        if (finished) return;
 
         finished = true;
         setSpeakingState(false);
@@ -1098,13 +816,8 @@ function speakText(text, language) {
                 : "No se pudo completar la lectura.");
     }
 
-    utterance.onend = function() {
-        finishSpeech(true);
-    };
-
-    utterance.onerror = function() {
-        finishSpeech(false);
-    };
+    utterance.onend = () => finishSpeech(true);
+    utterance.onerror = () => finishSpeech(false);
 
     setSpeakingState(true);
 
@@ -1122,16 +835,11 @@ function speakText(text, language) {
 /* Speak and Clear */
 
 function speakMessage() {
-    speakText(
-        messageBox.value,
-        currentLanguage
-    );
+    speakText(messageBox.value, currentLanguage);
 }
 
 function clearMessage() {
-    if (isSpeaking) {
-        return;
-    }
+    if (isSpeaking) return;
 
     messageBox.value = "";
     statusMessage.textContent = "";
@@ -1140,9 +848,7 @@ function clearMessage() {
 /* Show greetings and numbers */
 
 function showGreetings(language) {
-    if (isSpeaking) {
-        return;
-    }
+    if (isSpeaking) return;
 
     phraseGrid.replaceChildren();
 
@@ -1153,8 +859,7 @@ function showGreetings(language) {
     phrases.forEach(phrase => {
 
         if (phrase.category) {
-            const heading =
-                document.createElement("h3");
+            const heading = document.createElement("h3");
 
             heading.className = "category-heading";
             heading.textContent = phrase[language];
@@ -1164,25 +869,18 @@ function showGreetings(language) {
             return;
         }
 
-        const button =
-            document.createElement("button");
+        const button = document.createElement("button");
 
         button.type = "button";
-
         button.className =
-            "phrase-button press-button " +
-            phrase.color;
+            "phrase-button press-button " + phrase.color;
 
         if (phrase.introduction) {
-            button.classList.add(
-                "introduction-button"
-            );
+            button.classList.add("introduction-button");
         }
 
         if (phrase.thankYou) {
-            button.classList.add(
-                "thank-you-button"
-            );
+            button.classList.add("thank-you-button");
         }
 
         const text = phrase[language];
@@ -1195,9 +893,7 @@ function showGreetings(language) {
             : (phrase.spokenEs || text);
 
         button.addEventListener("click", () => {
-            if (isSpeaking) {
-                return;
-            }
+            if (isSpeaking) return;
 
             playClick();
             speakText(spokenText, language);
@@ -1214,9 +910,7 @@ function showGreetings(language) {
 
     requestAnimationFrame(() => {
         greetingsSection.scrollIntoView({
-            behavior: reducedMotion
-                ? "auto"
-                : "smooth",
+            behavior: reducedMotion ? "auto" : "smooth",
             block: "start"
         });
     });
@@ -1226,42 +920,36 @@ function showGreetings(language) {
 
 englishButton.addEventListener("click", () => {
     if (isSpeaking) return;
-
     playClick();
     setLanguage("en");
 });
 
 spanishButton.addEventListener("click", () => {
     if (isSpeaking) return;
-
     playClick();
     setLanguage("es");
 });
 
 speakButton.addEventListener("click", () => {
     if (isSpeaking) return;
-
     playClick();
     speakMessage();
 });
 
 clearButton.addEventListener("click", () => {
     if (isSpeaking) return;
-
     playClick();
     clearMessage();
 });
 
 englishGreetings.addEventListener("click", () => {
     if (isSpeaking) return;
-
     playClick();
     showGreetings("en");
 });
 
 spanishGreetings.addEventListener("click", () => {
     if (isSpeaking) return;
-
     playClick();
     showGreetings("es");
 });

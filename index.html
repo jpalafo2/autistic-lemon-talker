@@ -91,8 +91,8 @@ button:disabled {
     justify-content: center;
     gap: 20px;
 
-    /* Extra space below language selection */
-    margin: 12px 0 45px;
+    /* Increased spacing below language buttons */
+    margin: 12px 0 70px;
 }
 
 .language-button {
@@ -174,11 +174,10 @@ button:disabled {
     font-size: 17px;
 }
 
-/* Greetings selection */
+/* Greetings selection moved farther down */
 
 .greetings-selection {
-    /* Increased from 65px to 100px */
-    margin-top: 100px;
+    margin-top: 145px;
 }
 
 .greetings-menu {
@@ -321,7 +320,7 @@ button:disabled {
     z-index: 1000;
 
     animation: fadeAway 1s ease forwards;
-    animation-delay: 3.5s;
+    animation-delay: 4.5s;
 }
 
 .welcome-text {
@@ -329,20 +328,39 @@ button:disabled {
     color: var(--ivory);
     opacity: 0;
 
-    animation: welcomeGlow 3s ease forwards;
+    animation: welcomeGlow 4s ease forwards;
 }
 
+/* Slower, softer flicker */
+
 @keyframes welcomeGlow {
-    0% { opacity: 0; }
-    20% { opacity: 0.35; }
-    35% { opacity: 0.9; }
-    42% { opacity: 0.45; }
-    48% { opacity: 1; }
-    55% { opacity: 0.55; }
-    62% { opacity: 1; }
-    72% { opacity: 0.65; }
-    80% { opacity: 1; }
-    100% { opacity: 1; }
+    0% {
+        opacity: 0;
+    }
+
+    25% {
+        opacity: 0.45;
+    }
+
+    45% {
+        opacity: 0.95;
+    }
+
+    58% {
+        opacity: 0.72;
+    }
+
+    72% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 0.88;
+    }
+
+    100% {
+        opacity: 1;
+    }
 }
 
 @keyframes fadeAway {
@@ -648,8 +666,6 @@ const phrases = [
         color: "rose"
     },
 
-    /* Swapped: Bad first, Good second */
-
     {
         en: "Bad",
         es: "Mal",
@@ -662,10 +678,12 @@ const phrases = [
         color: "green"
     },
 
+    /* What moved into Maybe's old position */
+
     {
-        en: "Maybe",
-        es: "Tal vez",
-        color: "purple"
+        en: "What?",
+        es: "¿Qué?",
+        color: "light-blue"
     },
 
     {
@@ -680,10 +698,12 @@ const phrases = [
         color: "orange"
     },
 
+    /* Maybe moved into What's old position */
+
     {
-        en: "What?",
-        es: "¿Qué?",
-        color: "light-blue"
+        en: "Maybe",
+        es: "Tal vez",
+        color: "purple"
     },
 
     {
@@ -734,16 +754,18 @@ const phrases = [
         es: "Emociones"
     },
 
-    {
-        en: "I'm happy",
-        es: "Estoy feliz",
-        color: "green"
-    },
+    /* Sad moved before I'm happy */
 
     {
         en: "Sad",
         es: "Triste",
         color: "blue"
+    },
+
+    {
+        en: "I'm happy",
+        es: "Estoy feliz",
+        color: "green"
     },
 
     {

@@ -92,19 +92,14 @@ button:disabled {
     margin: 12px 0 105px;
 }
 
-/* Unselected language is darker */
-
 .language-button {
     position: relative;
     overflow: visible;
-
     background: #CFC3AA;
     padding: 12px 18px;
     min-height: 48px;
     font-size: 17px;
 }
-
-/* Selected language is lighter */
 
 .language-button.selected {
     background: #F0E8D8;
@@ -116,21 +111,14 @@ button:disabled {
 .language-button.selected::after {
     content: "";
     position: absolute;
-
     top: -6px;
     left: -6px;
-
     width: 13px;
     height: 13px;
-
     background-color: var(--pink);
-
     border: 2px solid #5C4050;
     border-radius: 50%;
-
-    box-shadow:
-        0 0 5px rgba(217, 139, 174, 0.8);
-
+    box-shadow: 0 0 5px rgba(217, 139, 174, 0.8);
     pointer-events: none;
 }
 
@@ -171,17 +159,13 @@ button:disabled {
     width: 100%;
     min-height: 220px;
     padding: 18px;
-
     background: #E8DDC8;
     color: var(--charcoal);
-
     border: 2px solid var(--charcoal);
     border-radius: 14px;
-
     font-family: Georgia, serif;
     font-size: 36px;
     line-height: 1.35;
-
     resize: vertical;
 }
 
@@ -214,10 +198,10 @@ button:disabled {
     margin: auto;
 }
 
-/* Darker earthy beige */
+/* Lighter earthy beige */
 
 .greetings-menu button {
-    background: #BDAE92;
+    background: #CFC1A7;
     min-height: 70px;
     padding: 12px;
     font-size: 18px;
@@ -314,13 +298,10 @@ button:disabled {
     position: fixed;
     inset: 0;
     background: #17140F;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     z-index: 1000;
-
     animation: fadeAway 1s ease forwards;
     animation-delay: 4.5s;
 }
@@ -329,7 +310,6 @@ button:disabled {
     font-size: 36px;
     color: var(--ivory);
     opacity: 0;
-
     animation: welcomeGlow 4s ease forwards;
 }
 
@@ -617,9 +597,11 @@ const phrases = [
         color: "blue"
     },
 
+    /* Second Hola changed to Buenos días */
+
     {
         en: "Hi",
-        es: "Hola",
+        es: "Buenos días",
         color: "yellow"
     },
 
@@ -771,6 +753,86 @@ const phrases = [
         en: "Anxious",
         es: "Ansioso",
         color: "lavender"
+    },
+
+    /* Numbers section */
+
+    {
+        category: true,
+        en: "Numbers",
+        es: "Números"
+    },
+
+    {
+        en: "1",
+        es: "1",
+        spokenEn: "One",
+        spokenEs: "Uno",
+        color: "green"
+    },
+
+    {
+        en: "2",
+        es: "2",
+        spokenEn: "Two",
+        spokenEs: "Dos",
+        color: "blue"
+    },
+
+    {
+        en: "3",
+        es: "3",
+        spokenEn: "Three",
+        spokenEs: "Tres",
+        color: "yellow"
+    },
+
+    {
+        en: "4",
+        es: "4",
+        spokenEn: "Four",
+        spokenEs: "Cuatro",
+        color: "purple"
+    },
+
+    {
+        en: "5",
+        es: "5",
+        spokenEn: "Five",
+        spokenEs: "Cinco",
+        color: "orange"
+    },
+
+    {
+        en: "6",
+        es: "6",
+        spokenEn: "Six",
+        spokenEs: "Seis",
+        color: "lavender"
+    },
+
+    {
+        en: "7",
+        es: "7",
+        spokenEn: "Seven",
+        spokenEs: "Siete",
+        color: "light-blue"
+    },
+
+    {
+        en: "8",
+        es: "8",
+        spokenEn: "Eight",
+        spokenEs: "Ocho",
+        color: "rose"
+    },
+
+    {
+        en: "9",
+        es: "9",
+        spokenEn: "Nine",
+        spokenEs: "Nueve",
+        color: "eggshell"
     }
 
 ];
@@ -1031,7 +1093,7 @@ function clearMessage() {
     statusMessage.textContent = "";
 }
 
-/* Show greetings */
+/* Show greetings and numbers */
 
 function showGreetings(language) {
     if (isSpeaking) {
@@ -1084,13 +1146,19 @@ function showGreetings(language) {
         button.textContent = text;
         button.lang = language;
 
+        /* Numbers have separate spoken words */
+
+        const spokenText = language === "en"
+            ? (phrase.spokenEn || text)
+            : (phrase.spokenEs || text);
+
         button.addEventListener("click", () => {
             if (isSpeaking) {
                 return;
             }
 
             playClick();
-            speakText(text, language);
+            speakText(spokenText, language);
         });
 
         phraseGrid.appendChild(button);
